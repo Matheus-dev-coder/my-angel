@@ -1,0 +1,239 @@
+
+/* ===== CONFIGURAÇÕES GERAIS ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #100d0e;
+    color: #f5e8dc;
+    font-family: Georgia, 'Times New Roman', serif;
+    overflow-x: hidden;
+}
+
+/* ===== CENÁRIO PRINCIPAL ===== */
+
+.container {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+        radial-gradient(ellipse at center, #492126 0%, #211517 45%, #100d0e 85%);
+}
+
+/* ===== PERSONAGENS ===== */
+
+.personagem {
+    position: absolute;
+    top: 0;
+    width: 34%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.personagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.78;
+    filter: brightness(0.65) contrast(1.08);
+}
+
+.personagem-esquerda {
+    left: 0;
+}
+
+.personagem-esquerda img {
+    object-position: center;
+    mask-image: linear-gradient(to right, black 55%, transparent 100%);
+}
+
+.personagem-direita {
+    right: 0;
+}
+
+.personagem-direita img {
+    object-position: center;
+    mask-image: linear-gradient(to left, black 55%, transparent 100%);
+}
+
+/* ===== CONTEÚDO CENTRAL ===== */
+
+.conteudo {
+    position: relative;
+    z-index: 2;
+    width: min(90%, 600px);
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.conteudo h1 {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    color: #f2d7c2;
+    text-shadow: 0 2px 15px #000;
+    margin-bottom: 12px;
+}
+
+.subtitulo {
+    color: #d4b8aa;
+    font-size: 1rem;
+    margin-bottom: 45px;
+    letter-spacing: 1px;
+}
+
+/* ===== ENVELOPE ===== */
+
+.envelope {
+    position: relative;
+    width: min(320px, 80vw);
+    height: 205px;
+    margin: 0 auto 30px;
+    background: #9a6749;
+    border: 2px solid #c0926d;
+    border-radius: 4px;
+    box-shadow: 0 15px 35px #0009;
+    transition: transform 0.6s ease;
+}
+
+/* Parte da frente do envelope */
+
+.corpo-envelope {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #bd8a63, #805039);
+    clip-path: polygon(0 0, 50% 65%, 100% 0, 100% 100%, 0 100%);
+    z-index: 2;
+}
+
+/* Aba superior */
+
+.aba {
+    position: absolute;
+    inset: 0;
+    background: #d0a078;
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+    transform-origin: top;
+    transition: transform 0.7s ease;
+    z-index: 3;
+}
+
+/* Selo de cera */
+
+.selo {
+    position: absolute;
+    width: 55px;
+    height: 55px;
+    background: #681d29;
+    border: 3px solid #9b4b4e;
+    border-radius: 50%;
+    top: 65%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #e8b6a2;
+    font-size: 27px;
+    z-index: 4;
+    box-shadow: 0 3px 10px #0006;
+}
+
+/* ===== BOTÃO ===== */
+
+button {
+    border: 1px solid #a66a64;
+    background: #641f2c;
+    color: #fff0e8;
+    padding: 13px 30px;
+    border-radius: 4px;
+    font-family: Georgia, serif;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #8b3040;
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #9b394866;
+}
+
+/* ===== CARTA ===== */
+
+.carta {
+    display: none;
+    width: 100%;
+    margin: 30px auto 0;
+    animation: aparecer 1s ease forwards;
+}
+
+.carta img {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    max-height: 70vh;
+    object-fit: contain;
+    margin: 0 auto;
+    border-radius: 3px;
+    box-shadow: 0 15px 40px #000b;
+}
+
+/* ===== ANIMAÇÕES ===== */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== RESPONSIVIDADE ===== */
+
+@media (max-width: 700px) {
+    .personagem {
+        width: 50%;
+        opacity: 0.55;
+    }
+
+    .personagem img {
+        object-position: center;
+    }
+
+    .conteudo {
+        width: 95%;
+        padding: 25px 10px;
+    }
+
+    .conteudo h1 {
+        font-size: 1.8rem;
+    }
+
+    .subtitulo {
+        font-size: 0.9rem;
+        margin-bottom: 35px;
+    }
+
+    .envelope {
+        height: 175px;
+    }
+
+    .carta img {
+        max-height: 65vh;
+    }
+}
